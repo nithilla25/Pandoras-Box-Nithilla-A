@@ -2,6 +2,7 @@
 let player, walls, playerImg, shard1, shard2, shard3, shard4, shard5, shard6, enemy1, enemy2, playButton, directionsButton, backButton, backgroundImg, fontBold, playerImage, shardImg, enemyImg, music;
 let score = 0;
 let screen = 0;
+let cnv;
 
 function preload() {
   backgroundImg = loadImage("assets/gameBg.png");
@@ -16,7 +17,8 @@ function preload() {
 function setup() {
   //music.play();
   
-  createCanvas(400, 450);
+  cnv = createCanvas(400, 450);
+  cnv.elt.setAttribute("tabindex", "0");
   background(245, 245, 245);
   
   homeScreen();
@@ -151,6 +153,7 @@ function mousePressed() {
     if (mouseX >= 225 && mouseX <= 355 && mouseY >= 295 && mouseY <= 365) {
       screen = 2;
       playScreenAssets();
+      cnv.elt.focus();
     }
     // Directions button: centered at (110, 330), size 130x70
     else if (mouseX >= 45 && mouseX <= 175 && mouseY >= 295 && mouseY <= 365) {
