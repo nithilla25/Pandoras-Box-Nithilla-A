@@ -35,25 +35,16 @@ function draw() {
     text("Pandora's",200,150);
     textSize(95);
     text("Box",200,240);
-    if (directionsButton.mouse.presses()) {
-      directionsScreen();
-    }
-    if(playButton.mouse.presses()) {
-      screen = 2;
-      playScreenAssets();
-    }
   }
   else if (screen == 1) {
     textSize(60);
-    text("Directions:",40,70);
+    textAlign(CENTER);
+    textFont(font);
+    fill(226, 220, 242);
+    text("Directions:",200,70);
     textAlign(LEFT);
     textSize(30);
-    text("Hope has escaped Pandora’s\nBox! Find your way through\nthe maze to collect shards\nof hope and help keep evil\nforces at bay. Beware of the\nenemies that lurk in the\nshadows.", 40, 110);
-    if (backButton.mouse.presses()) {
-      screen = 0;
-      backButton.pos = {x: -900, y: -900};
-      homeScreen();
-    }
+    text("Hope has escaped Pandora's\nBox! Find your way through\nthe maze to collect shards\nof hope and help keep evil\nforces at bay. Beware of the\nenemies that lurk in the\nshadows.", 40, 110);
   }
   else if (screen == 2) {
     
@@ -112,8 +103,6 @@ function draw() {
     //score
     textAlign(LEFT);
     textSize(20);
-    //fill(0);
-    //rect(8,410,100,30);
     fill(255);
     text("Shards - " + score + "/6",15,425);
 
@@ -124,12 +113,6 @@ function draw() {
     else if(player.collides(enemy2)) {
       restart();
     }
-
-    // // Draw start and end text
-    // fill(0);
-    // textSize(20);
-    // text('End', 185, 20);
-    // text('Start', 205, 395);
 
     //Player cannot go above maze
     if (player.y > 380) {
@@ -159,6 +142,29 @@ function draw() {
   }
 
   
+}
+
+/* Handle button clicks */
+function mousePressed() {
+  if (screen == 0) {
+    // Play button: centered at (290, 330), size 130x70
+    if (mouseX >= 225 && mouseX <= 355 && mouseY >= 295 && mouseY <= 365) {
+      screen = 2;
+      playScreenAssets();
+    }
+    // Directions button: centered at (110, 330), size 130x70
+    else if (mouseX >= 45 && mouseX <= 175 && mouseY >= 295 && mouseY <= 365) {
+      directionsScreen();
+    }
+  }
+  else if (screen == 1) {
+    // Back button: centered at (300, 380), size 120x60
+    if (mouseX >= 240 && mouseX <= 360 && mouseY >= 350 && mouseY <= 410) {
+      screen = 0;
+      backButton.pos = {x: -900, y: -900};
+      homeScreen();
+    }
+  }
 }
 
 /* functions */
@@ -211,7 +217,6 @@ function directionsScreen() {
   playButton.x = -500;
   directionsButton.x = -500;
   backButton.pos = {x: 300, y: 380};
-  text("hi",100,100);
 }
 
 function playScreenAssets() {
