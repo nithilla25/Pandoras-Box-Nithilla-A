@@ -3,6 +3,7 @@ let player, walls, playerImg, shard1, shard2, shard3, shard4, shard5, shard6, en
 let score = 0;
 let screen = 0;
 let cnv;
+let keys = {};
 
 function preload() {
   backgroundImg = loadImage("assets/gameBg.png");
@@ -20,7 +21,14 @@ function setup() {
   cnv = createCanvas(400, 450);
   cnv.elt.setAttribute("tabindex", "0");
   background(245, 245, 245);
-  
+
+  window.addEventListener("keydown", function(e) {
+    keys[e.key] = true;
+  });
+  window.addEventListener("keyup", function(e) {
+    keys[e.key] = false;
+  });
+
   homeScreen();
 }
 
@@ -59,21 +67,21 @@ function draw() {
     }
     
     //Move the player
-    if (kb.pressing("left")) {
+    if (keys["ArrowLeft"]) {
       player.vel.x = -4;
     }
-    else if (kb.pressing("right")) {
+    else if (keys["ArrowRight"]) {
       player.vel.x = 4;
     }
-    else if (kb.pressing("up")) {
+    else if (keys["ArrowUp"]) {
       player.vel.y = -4;
     }
-    else if (kb.pressing("down")) {
+    else if (keys["ArrowDown"]) {
       player.vel.y = 4;
     }
     else {
-    player.vel.x = 0;
-    player.vel.y = 0;
+      player.vel.x = 0;
+      player.vel.y = 0;
     }
 
     //collecting shards
